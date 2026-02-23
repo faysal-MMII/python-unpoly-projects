@@ -1,0 +1,19 @@
+<a href="/" class="back-link" up-target=".content-area" up-transition="cross-fade">← Back to Categories</a>
+
+<h2 style="margin-bottom: 10px;">{{ category.icon }} {{ category.name }}</h2>
+<p style="color: #666; margin-bottom: 30px;">{{ faqs|length }} article(s) in this category</p>
+
+<ul class="faq-list">
+    {% for faq in faqs %}
+    <li class="faq-item">
+        <a 
+            href="/faq/{{ faq.id }}" 
+            class="faq-question"
+            up-target=".content-area"
+            up-transition="cross-fade"
+        >
+            {{ faq.question }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>

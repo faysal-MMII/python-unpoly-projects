@@ -1,0 +1,49 @@
+<div class="top-bar">
+    <h2>Dashboard Overview</h2>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">👥</div>
+        <div class="stat-value">{{ stats.total_users }}</div>
+        <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div class="stat-value">{{ stats.active_users }}</div>
+        <div class="stat-label">Active Users</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">💰</div>
+        <div class="stat-value">${{ "%.2f"|format(stats.total_revenue) }}</div>
+        <div class="stat-label">Total Revenue</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">📋</div>
+        <div class="stat-value">{{ stats.pending_tasks }}</div>
+        <div class="stat-label">Pending Tasks</div>
+    </div>
+</div>
+
+<div class="content-section">
+    <h3 style="margin-bottom: 20px;">Recent Activity</h3>
+    <ul class="activity-feed">
+        {% for item in activity %}
+        <li class="activity-item">
+            <div class="activity-icon {{ item.type }}">
+                {% if item.type == 'create' %}📄
+                {% elif item.type == 'update' %}✏️
+                {% elif item.type == 'delete' %}🗑️
+                {% elif item.type == 'publish' %}📤
+                {% elif item.type == 'upload' %}📎
+                {% elif item.type == 'approve' %}✅
+                {% endif %}
+            </div>
+            <div class="activity-details">
+                <div><span class="activity-user">{{ item.user }}</span> <span class="activity-action">{{ item.action }}</span></div>
+                <div class="activity-time">{{ item.time }}</div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>

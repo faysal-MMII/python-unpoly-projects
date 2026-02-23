@@ -1,0 +1,33 @@
+<div class="search-results">
+    <a href="/" class="back-link" up-target=".content-area" up-transition="cross-fade">← Back to Home</a>
+    
+    <h2>Search Results{% if query %} for "{{ query }}"{% endif %}</h2>
+    
+    {% if results %}
+    <p style="color: #666; margin-bottom: 30px;">Found {{ results|length }} result(s)</p>
+    
+    <ul class="faq-list">
+        {% for faq in results %}
+        <li class="faq-item">
+            <a 
+                href="/faq/{{ faq.id }}" 
+                class="faq-question"
+                up-target=".content-area"
+                up-transition="cross-fade"
+            >
+                {{ faq.question }}
+            </a>
+            <p style="color: #666; font-size: 14px; margin-top: 8px;">
+                {{ faq.answer[:150] }}...
+            </p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="no-results">
+        <div class="no-results-icon">🔍</div>
+        <h3>No results found</h3>
+        <p>Try different keywords or browse our categories</p>
+    </div>
+    {% endif %}
+</div>

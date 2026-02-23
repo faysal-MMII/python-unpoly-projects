@@ -1,0 +1,42 @@
+<a href="/category/{{ category_name }}" class="back-link" up-target=".content-area" up-transition="cross-fade">← Back to {{ category.name }}</a>
+
+<h2 style="margin-bottom: 20px; color: #333;">{{ faq.question }}</h2>
+
+<div class="faq-answer">
+    {{ faq.answer }}
+</div>
+
+<div class="feedback-section">
+    <p style="font-weight: 600; margin-bottom: 10px;">Was this article helpful?</p>
+    <div id="feedback-{{ faq.id }}">
+        <form 
+            class="feedback-buttons"
+            action="/feedback/{{ faq.id }}"
+            method="post"
+            up-target="#feedback-{{ faq.id }}"
+        >
+            <button type="submit" name="helpful" value="yes" class="feedback-btn">👍 Yes</button>
+            <button type="submit" name="helpful" value="no" class="feedback-btn">👎 No</button>
+        </form>
+    </div>
+</div>
+
+{% if related_faqs %}
+<div class="related-section">
+    <h3>Related Articles</h3>
+    <ul class="related-list">
+        {% for related in related_faqs %}
+        <li class="related-item">
+            <a 
+                href="/faq/{{ related.id }}" 
+                class="related-link"
+                up-target=".content-area"
+                up-transition="cross-fade"
+            >
+                {{ related.question }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
